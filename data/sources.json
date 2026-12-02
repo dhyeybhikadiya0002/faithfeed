@@ -1,0 +1,85 @@
+{
+  "_help": "Each section has search queries and (optional) trusted channel IDs. Add your own trusted channels in 'channels' (an ID starts with 'UC'). Each query costs 100 API units, twice if Shorts are on. Channels cost about 1-3 units. Set \"shorts\": false on a query to skip its Shorts search and save quota.",
+  "religions": {
+    "hindu": {
+      "queries": [
+        { "q": "aarti bhajan", "language": "hindi" },
+        { "q": "morning bhajan prabhati", "language": "hindi" },
+        { "q": "hanuman chalisa", "language": "hindi" },
+        { "q": "krishna bhajan kirtan", "language": "hindi" },
+        { "q": "shiv bhajan", "language": "hindi" },
+        { "q": "gujarati bhajan", "language": "gujarati" },
+        { "q": "swaminarayan kirtan", "language": "gujarati" },
+        { "q": "pushtimarg haveli sangeet shrinathji", "language": "gujarati", "shorts": false },
+        { "q": "iskcon hare krishna kirtan", "language": "english" },
+        { "q": "tamil devotional song murugan", "language": "tamil" },
+        { "q": "pravachan hindi", "language": "hindi" },
+        { "q": "bhagavad gita explained", "language": "hindi" },
+        { "q": "ramayan katha", "language": "hindi" },
+        { "q": "gujarati katha pravachan", "language": "gujarati" },
+        { "q": "hindu festival story significance", "language": "english" },
+        { "q": "temple darshan history", "language": "hindi" }
+      ],
+      "channels": []
+    },
+    "jain": {
+      "queries": [
+        { "q": "jain stavan", "language": "gujarati" },
+        { "q": "navkar mantra", "language": "hindi" },
+        { "q": "jain pravachan", "language": "hindi" },
+        { "q": "jain dharma explained", "language": "hindi" },
+        { "q": "paryushan pravachan", "language": "gujarati" }
+      ],
+      "channels": []
+    },
+    "sikh": {
+      "queries": [
+        { "q": "gurbani kirtan", "language": "punjabi" },
+        { "q": "shabad kirtan", "language": "punjabi" },
+        { "q": "japji sahib path", "language": "punjabi" },
+        { "q": "gurbani katha", "language": "punjabi" },
+        { "q": "sikh history guru sahib", "language": "punjabi" }
+      ],
+      "channels": []
+    },
+    "christian": {
+      "queries": [
+        { "q": "church choir hymn", "language": "english" },
+        { "q": "worship song acoustic", "language": "english" },
+        { "q": "sunday sermon", "language": "english" },
+        { "q": "bible study explained", "language": "english" },
+        { "q": "hindi christian worship song", "language": "hindi" }
+      ],
+      "channels": []
+    },
+    "muslim": {
+      "queries": [
+        { "q": "nasheed no music", "language": "arabic" },
+        { "q": "naat sharif", "language": "urdu" },
+        { "q": "quran recitation beautiful", "language": "arabic" },
+        { "q": "islamic lecture", "language": "english" },
+        { "q": "quran tafsir explained", "language": "urdu" }
+      ],
+      "channels": []
+    },
+    "buddhist": {
+      "queries": [
+        { "q": "buddhist chanting", "language": "pali" },
+        { "q": "om mani padme hum chant", "language": "tibetan" },
+        { "q": "dharma talk", "language": "english" },
+        { "q": "buddha teachings explained", "language": "english" }
+      ],
+      "channels": []
+    },
+    "atheist": {
+      "queries": [
+        { "q": "secular humanism explained", "language": "english" },
+        { "q": "philosophy of ethics lecture", "language": "english" },
+        { "q": "meaning of life philosophy", "language": "english" },
+        { "q": "science of the universe explained", "language": "english" },
+        { "q": "secular mindfulness meditation", "language": "english" }
+      ],
+      "channels": []
+    }
+  }
+}

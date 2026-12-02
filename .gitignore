@@ -1,0 +1,5 @@
+.env
+node_modules/
+data/raw.json
+data/tags-cache.json
+.DS_Store

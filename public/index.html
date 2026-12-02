@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f3">
+  <meta name="description" content="Start your day with faith, not bad news. Prayers, bhajans and scholar talks for the faiths you choose.">
+  <title>FaithFeed – Start your day with faith</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Onboarding -->
+  <section id="onboard" class="screen" hidden>
+    <div class="wrap">
+      <div class="logo">🌅</div>
+      <h1>FaithFeed</h1>
+      <p class="tag">Start your day with faith, not bad news.</p>
+
+      <div id="step1">
+        <h2>1. What do you follow?</h2>
+        <p class="hint">Pick one or more. You will only see videos from what you pick.</p>
+        <div class="grid" id="faithGrid"></div>
+        <button class="big-btn" id="nextBtn" disabled>Next →</button>
+      </div>
+
+      <div id="step2" hidden>
+        <h2>2. Choose your languages</h2>
+        <p class="hint">Pick one or more. You can change this later.</p>
+        <div class="chips" id="langChips"></div>
+        <div id="tradBlock">
+          <h2 style="margin-top:26px">3. Traditions</h2>
+          <p class="hint">All are on. Tap to turn off any you don't want to see.</p>
+          <div id="tradChips"></div>
+        </div>
+        <button class="big-btn" id="startBtn">Start 🙏</button>
+        <button class="link-btn" id="backBtn">← Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main app -->
+  <section id="app" class="screen" hidden>
+    <header class="topbar">
+      <div class="greet" id="greet"></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="libBtn" aria-label="My playlists">📚</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <main class="views">
+      <div id="shortsView" class="view shorts"></div>
+      <div id="videosView" class="view videos" hidden></div>
+    </main>
+
+    <nav class="tabs">
+      <button class="tab sel" data-tab="shorts"><span>📱</span>Shorts</button>
+      <button class="tab" data-tab="videos"><span>📺</span>Videos</button>
+    </nav>
+  </section>
+
+  <!-- Watch page for full videos -->
+  <section id="watch" class="screen" hidden>
+    <header class="watch-head">
+      <button class="icon-btn" id="watchBack" aria-label="Back">←</button>
+      <div class="watch-label">Now playing</div>
+    </header>
+    <div class="watch-body">
+      <div class="player-wrap" id="playerWrap"><div id="watchPlayer"></div></div>
+      <div class="controls">
+        <button class="ctl" id="back10"><span>⏪</span>10 sec</button>
+        <button class="ctl main" id="playPause"><span id="ppIcon">⏸</span><span id="ppText">Pause</span></button>
+        <button class="ctl" id="fwd10"><span>⏩</span>10 sec</button>
+      </div>
+      <div class="watch-meta">
+        <div class="title" id="watchTitle"></div>
+        <div class="channel" id="watchChannel"></div>
+      </div>
+      <div class="actions" id="watchActions"></div>
+      <h4 class="upnext-h">Up next <small>(plays automatically)</small></h4>
+      <div id="upNext"></div>
+    </div>
+  </section>
+
+  <!-- My playlists sheet -->
+  <div class="sheet-bg" id="libSheet" hidden>
+    <div class="sheet">
+      <div class="sheet-head"><h3>📚 My playlists</h3><button class="icon-btn close">✕</button></div>
+      <div id="libList"></div>
+      <form class="new-pl" id="libNewForm">
+        <input id="libNewName" placeholder="New playlist name" maxlength="40">
+        <button type="submit">＋ Create</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add to playlist sheet -->
+  <div class="sheet-bg" id="addSheet" hidden>
+    <div class="sheet">
+      <div class="sheet-head"><h3>Save to playlist</h3><button class="icon-btn close">✕</button></div>
+      <div class="add-title" id="addTitle"></div>
+      <div id="addList"></div>
+      <form class="new-pl" id="addNewForm">
+        <input id="addNewName" placeholder="New playlist name" maxlength="40">
+        <button type="submit">＋ Create</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- One playlist -->
+  <section id="plScreen" class="screen" hidden>
+    <header class="watch-head">
+      <button class="icon-btn" id="plBack" aria-label="Back">←</button>
+      <input class="pl-name" id="plName" maxlength="40" aria-label="Playlist name">
+      <span class="pl-edit">✏️</span>
+    </header>
+    <div class="pl-body">
+      <div class="pl-tools">
+        <button class="ctl main" id="plPlay"><span>▶️</span>Play all</button>
+        <button class="ctl" id="plShuffle"><span>🔀</span>Shuffle</button>
+        <button class="ctl" id="plDelete"><span>🗑️</span>Delete</button>
+      </div>
+      <form class="new-pl" id="plLinkForm">
+        <input id="plLink" placeholder="Paste a YouTube or Shorts link" inputmode="url">
+        <button type="submit">＋ Add</button>
+      </form>
+      <p class="hint pl-hint">Hold ☰ and drag to change the order. Or use ▲ ▼.</p>
+      <div id="plItems"></div>
+    </div>
+  </section>
+
+  <!-- Confirm dialog -->
+  <div class="sheet-bg" id="confirmSheet" hidden>
+    <div class="sheet">
+      <h3 id="confirmText"></h3>
+      <div class="seg" style="margin-top:18px">
+        <button id="confirmNo">Cancel</button>
+        <button id="confirmYes" class="danger-btn">Yes, delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings sheet -->
+  <div class="sheet-bg" id="settingsSheet" hidden>
+    <div class="sheet">
+      <div class="sheet-head"><h3>Settings</h3><button class="icon-btn close">✕</button></div>
+
+      <h4>What you follow <small>(one or more)</small></h4>
+      <div class="grid small" id="setFaith"></div>
+
+      <h4>Languages</h4>
+      <div class="chips" id="setLangs"></div>
+
+      <div id="setTradBlock">
+        <h4>Traditions <small>(tap to turn off)</small></h4>
+        <div id="setTrads"></div>
+      </div>
+
+      <h4>App color</h4>
+      <div class="swatches" id="setTheme"></div>
+
+      <h4>Text size</h4>
+      <div class="seg" id="setSize">
+        <button data-v="1">A</button><button data-v="1.2">A+</button><button data-v="1.4">A++</button>
+      </div>
+
+      <button class="big-btn" id="saveSettings">Save</button>
+      <button class="link-btn danger" id="resetBtn">Reset app</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

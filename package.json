@@ -1,0 +1,13 @@
+{
+  "name": "faithfeed",
+  "version": "1.0.0",
+  "description": "Start your day with faith, not bad news. A peaceful devotional video feed, filtered by faith.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "fetch": "node --env-file=.env scripts/fetch-videos.mjs",
+    "tag": "node --env-file=.env scripts/tag-videos.mjs",
+    "start": "node server.mjs"
+  }
+}
